@@ -1,0 +1,42 @@
+# AWS Region
+aws_region = "us-west-2"
+
+# Project Settings
+project_name = "razzaq-kafka-cluster"
+environment  = "prod"
+vpc_cidr     = "10.0.0.0/16"
+
+# IMPORTANT: Create EC2 key pair first!
+# aws ec2 create-key-pair --key-name kafka-prod --query 'KeyMaterial' --output text > my-aws-key.pem
+# chmod 600 my-aws-key.pem
+key_pair_name = "my-aws-key"
+
+# Apache Kafka Broker Configuration
+kafka_broker_count    = 3              # 3+ for HA with KRaft
+kafka_instance_type   = "t4g.micro"    # 2 vCPU, 8GB - cost optimized, t4g.large
+kafka_ebs_volume_size = 20            # GB
+kafka_ebs_volume_type = "gp3"          # 20% cheaper than gp2
+kafka_version         = "3.6.1"        # Latest stable Apache Kafka
+kafka_jvm_heap_size   = 4096           # 4GB
+
+# Security
+ebs_encryption_enabled = true
+
+# Monitoring & Observability
+enable_monitoring      = true           # Prometheus + Grafana
+monitoring_instance_type = "t4g.micro"  # t4g.large
+
+# Secure Access
+enable_bastion         = true           # Bastion host for SSH
+bastion_instance_type  = "t4g.micro"    # Minimal cost
+
+# Monitoring & Alerts
+alert_email = ""  # Set to your email for CloudWatch alerts
+
+# Tags
+tags = {
+  Owner       = "AbdulRazzaqShaik"
+  Department  = "PlatformEngineering"
+  CostCenter  = "CC-123"
+  Platform    = "ApacheKafka"
+}

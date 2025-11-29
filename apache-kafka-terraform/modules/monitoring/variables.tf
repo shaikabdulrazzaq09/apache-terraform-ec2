@@ -1,0 +1,10 @@
+variable "project_name" { type = string }
+variable "environment" { type = string }
+variable "aws_region" { type = string }
+variable "monitoring_instance_type" { type = string }
+variable "key_pair_name" { type = string }
+variable "vpc_id" { type = string }
+variable "private_subnet_ids" { type = list(string) }
+variable "monitoring_security_group_id" { type = string }
+variable "kafka_broker_ips" { type = list(string) }
+variable "tags" { type = map(string) }
